@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Pronta entrega | Autêntica Retrô</title>
 <meta name="description" content="Camisas retrô prontas na malharia, postadas em até 1 dia útil. Escolha o seu tamanho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,10 +31,8 @@
   .tams{display:flex;gap:8px;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none;justify-content:flex-start}
   .tams::-webkit-scrollbar{display:none}
   @media(min-width:640px){.tams{justify-content:center}}
-  .tam{flex:0 0 auto;min-width:54px;height:46px;border:1.5px solid var(--tinta);background:var(--branco);border-radius:10px;font:700 15px Archivo,sans-serif;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0 10px}
-  .tam small{font-weight:600;font-size:10px;color:var(--cinza)}
+  .tam{flex:0 0 auto;min-width:54px;height:42px;border:1.5px solid var(--tinta);background:var(--branco);border-radius:10px;font:700 15px Archivo,sans-serif;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0 10px}
   .tam.ativo{background:var(--preto);color:var(--branco);border-color:var(--preto)}
-  .tam.ativo small{color:var(--ouro)}
   .linha2{display:flex;gap:8px;align-items:center;max-width:1100px;margin:10px auto 0;padding:0 14px}
   .busca{flex:1;min-width:0;height:40px;border:1px solid var(--linha);border-radius:10px;padding:0 12px;font:15px Archivo,sans-serif;background:var(--branco)}
   .tipo{height:40px;border:1px solid var(--linha);border-radius:10px;padding:0 8px;font:600 14px Archivo,sans-serif;background:var(--branco);color:var(--tinta)}
@@ -138,9 +136,8 @@ function filtrados(){
 }
 
 function desenharTams(){
-  const cont = {}; for (const p of produtos) for (const t of p.tamanhos) cont[t.t] = (cont[t.t]||0) + 1;
-  $('tams').innerHTML = `<button class="tam ${!tam?'ativo':''}" data-t="">Todos<small>${produtos.length}</small></button>` +
-    todosTams.map(t => `<button class="tam ${tam===t?'ativo':''}" data-t="${esc(t)}">${esc(t)}<small>${cont[t]}</small></button>`).join('');
+  $('tams').innerHTML = `<button class="tam ${!tam?'ativo':''}" data-t="">Todos</button>` +
+    todosTams.map(t => `<button class="tam ${tam===t?'ativo':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 }
 
 function card(p){
@@ -167,8 +164,8 @@ function desenhar(){
   $('grade').innerHTML = lista.map(card).join('');
   const n = lista.length;
   $('contagem').innerHTML = tam
-    ? `<strong>${n} ${n===1?'peça pronta':'peças prontas'}</strong> no tamanho <strong>${esc(tam)}</strong>`
-    : `<strong>${n} ${n===1?'peça':'peças'}</strong> com pelo menos um tamanho pronto. Toque no tamanho para comprar.`;
+    ? `<strong>${n} ${n===1?'modelo pronto':'modelos prontos'}</strong> no tamanho <strong>${esc(tam)}</strong>`
+    : `<strong>${n} ${n===1?'modelo':'modelos'}</strong> com algum tamanho pronto. Escolha o seu tamanho acima ou toque no tamanho dentro da camisa.`;
   const v = $('vazio');
   v.hidden = n > 0;
   v.innerHTML = `Nada pronto com esse filtro agora.<br><br><a href="https://autenticaretro.com.br/produtos/">Ver todas as camisas em pré-venda</a>`;
