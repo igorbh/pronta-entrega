@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pronta entrega | Autêntica Retrô</title>
+<meta name="description" content="Camisas retrô prontas na malharia, postadas em até 1 dia útil. Escolha o seu tamanho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#0b0b0b; --tinta:#1a1a1a; --cinza:#6b6b6b; --linha:#e7e3da;
+    --papel:#faf8f3; --branco:#fff; --ouro:#d6aa35; --pix:#198754; --alerta:#c90109;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--papel);color:var(--tinta);font-family:Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .topo{background:var(--preto);color:var(--branco);text-align:center;padding:22px 16px 26px;position:relative;overflow:hidden}
+  .topo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(90deg,var(--ouro) 0 28px,var(--preto) 28px 36px)}
+  .logo{height:46px;width:auto;display:block;margin:0 auto 14px;filter:brightness(0) invert(1)}
+  .selo{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);border:1px solid var(--ouro);padding:5px 10px;border-radius:999px;margin-bottom:12px;font-weight:700}
+  h1{font-size:clamp(30px,7vw,48px);line-height:1;margin:0 0 10px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+  .sub{margin:0 auto;max-width:520px;font-size:15px;line-height:1.45;color:#d9d6cf}
+  .sub strong{color:var(--branco)}
+  .faixa{max-width:560px;margin:14px auto 0;font-size:13px;line-height:1.4;color:#bdb8ad}
+
+  .barra{position:sticky;top:0;z-index:5;background:rgba(250,248,243,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha);padding:12px 0 10px}
+  .rotulo{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);text-align:center;margin:0 0 8px}
+  .tams{display:flex;gap:8px;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none;justify-content:flex-start}
+  .tams::-webkit-scrollbar{display:none}
+  @media(min-width:640px){.tams{justify-content:center}}
+  .tam{flex:0 0 auto;min-width:54px;height:46px;border:1.5px solid var(--tinta);background:var(--branco);border-radius:10px;font:700 15px Archivo,sans-serif;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0 10px}
+  .tam small{font-weight:600;font-size:10px;color:var(--cinza)}
+  .tam.ativo{background:var(--preto);color:var(--branco);border-color:var(--preto)}
+  .tam.ativo small{color:var(--ouro)}
+  .linha2{display:flex;gap:8px;align-items:center;max-width:1100px;margin:10px auto 0;padding:0 14px}
+  .busca{flex:1;min-width:0;height:40px;border:1px solid var(--linha);border-radius:10px;padding:0 12px;font:15px Archivo,sans-serif;background:var(--branco)}
+  .tipo{height:40px;border:1px solid var(--linha);border-radius:10px;padding:0 8px;font:600 14px Archivo,sans-serif;background:var(--branco);color:var(--tinta)}
+
+  main{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
+  .contagem{font-size:14px;color:var(--cinza);margin:4px 4px 12px}
+  .contagem strong{color:var(--tinta)}
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:720px){.grade{grid-template-columns:repeat(3,1fr);gap:18px}}
+  @media(min-width:1000px){.grade{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .foto{position:relative;aspect-ratio:1/1;background:#f1eee7;display:block}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .pronta{position:absolute;left:8px;top:8px;background:var(--preto);color:var(--branco);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
+  .pronta b{color:var(--ouro)}
+  .info{padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .nome{font-size:14px;font-weight:700;line-height:1.25;min-height:2.5em}
+  .precos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+  .de{font-size:12px;color:var(--cinza);text-decoration:line-through}
+  .por{font-size:16px;font-weight:800}
+  .pix{font-size:12.5px;color:var(--pix);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .chip{font-size:12px;font-weight:700;border:1.5px solid var(--tinta);border-radius:8px;padding:5px 8px;background:var(--branco);position:relative}
+  .chip:hover{background:var(--preto);color:var(--branco)}
+  
+  .ultima{font-size:12px;font-weight:700;color:var(--alerta)}
+  .comprar{margin-top:auto;display:block;text-align:center;background:var(--preto);color:var(--branco);font-weight:800;font-size:14px;padding:11px 8px;border-radius:10px;letter-spacing:.02em}
+  .comprar:hover{background:#2a2a2a}
+  .vazio{text-align:center;padding:40px 16px;color:var(--cinza)}
+  .vazio a{color:var(--tinta);font-weight:700;text-decoration:underline}
+
+  .rodape{max-width:760px;margin:0 auto;padding:6px 18px 40px;text-align:center;font-size:13.5px;line-height:1.5;color:var(--cinza)}
+  .rodape .bloco{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px;margin-bottom:14px;color:var(--tinta)}
+  .rodape .bloco strong{display:block;margin-bottom:4px}
+  .btn2{display:inline-block;margin-top:10px;border:1.5px solid var(--tinta);border-radius:10px;padding:10px 14px;font-weight:700;color:var(--tinta)}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img class="logo" src="https://acdn-us.mitiendanube.com/stores/118/472/media/35528d82-logonovoautentica2/original/320.png" alt="Autêntica Retrô">
+  <div class="selo">🚚 Postagem em até 1 dia útil</div>
+  <h1>Pronta entrega</h1>
+  <p class="sub">Camisas que <strong>já estão prontas</strong> na nossa malharia. Escolha o seu tamanho e veja só o que sai <strong>agora</strong>.</p>
+  <p class="faixa">Nossa fábrica entra em recesso de 01/01 a 24/01. Os tamanhos desta página não dependem da produção: são postados em até 1 dia útil.</p>
+</header>
+
+<div class="barra">
+  <p class="rotulo">Qual é o seu tamanho?</p>
+  <div class="tams" id="tams"></div>
+  <div class="linha2">
+    <input class="busca" id="busca" type="search" placeholder="Procure o seu time, país ou ano" autocomplete="off">
+    <select class="tipo" id="tipo" aria-label="Tipo de peça">
+      <option value="">Tudo</option>
+      <option value="camisa">Camisas</option>
+      <option value="agasalho">Agasalhos</option>
+      <option value="outros">Regatas, vestidos e baby look</option>
+    </select>
+  </div>
+</div>
+
+<main>
+  <p class="contagem" id="contagem"></p>
+  <div class="grade" id="grade"></div>
+  <div class="vazio" id="vazio" hidden></div>
+</main>
+
+<footer class="rodape">
+  <div class="bloco">
+    <strong>Não achou o seu tamanho pronto?</strong>
+    As outras camisas também estão em pré-venda: você garante a sua agora e ela fica entre as primeiras a serem produzidas e postadas na volta do recesso.
+    <br><a class="btn2" href="https://autenticaretro.com.br/produtos/">Ver todas as camisas</a>
+  </div>
+  <div id="atualizado"></div>
+</footer>
+
+<script>
+const FONTE = "https://vzdvlffphtmqhspgokmx.supabase.co/functions/v1/vitrine-pronta-entrega";
+const $ = (id) => document.getElementById(id);
+function iniciar(DADOS){
+const ORDEM = ['PP','P','M','G','GG','GGG','GGGG'];
+const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const tipoDe = (n) => { const x = norm(n); if (x.startsWith('agasalho')) return 'agasalho'; if (x.startsWith('camisa')) return 'camisa'; return 'outros'; };
+const destaque = (n) => /verde e rosa/i.test(n) ? 0 : 1;
+const produtos = DADOS.produtos.map(p => ({...p, tipo: tipoDe(p.nome), busca: norm(p.nome)}))
+  .sort((a,b) => destaque(a.nome) - destaque(b.nome) || a.nome.localeCompare(b.nome,'pt-BR'));
+
+const todosTams = [...new Set(produtos.flatMap(p => p.tamanhos.map(t => t.t)))]
+  .sort((a,b) => (ORDEM.indexOf(a)+1 || 99) - (ORDEM.indexOf(b)+1 || 99) || a.localeCompare(b));
+
+const params = new URLSearchParams(location.search);
+let tam = (params.get('tamanho') || localStorage.getItem('ar_tamanho') || '').toUpperCase();
+if (tam && !todosTams.includes(tam)) tam = '';
+
+function link(p, t){ return p.url.replace(/\/?$/,'/') + '?variant=' + t.id; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function filtrados(){
+  const q = norm($('busca').value.trim());
+  const tp = $('tipo').value;
+  return produtos.filter(p => (!tam || p.tamanhos.some(t => t.t === tam)) && (!tp || p.tipo === tp) && (!q || p.busca.includes(q)));
+}
+
+function desenharTams(){
+  const cont = {}; for (const p of produtos) for (const t of p.tamanhos) cont[t.t] = (cont[t.t]||0) + 1;
+  $('tams').innerHTML = `<button class="tam ${!tam?'ativo':''}" data-t="">Todos<small>${produtos.length}</small></button>` +
+    todosTams.map(t => `<button class="tam ${tam===t?'ativo':''}" data-t="${esc(t)}">${esc(t)}<small>${cont[t]}</small></button>`).join('');
+}
+
+function card(p){
+  const img = `<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.nome)}">`;
+  const precos = `<div class="precos">${p.de?`<span class="de">${esc(p.de)}</span>`:''}<span class="por">${esc(p.preco)}</span></div>` +
+    (p.pix ? `<div class="pix">${esc(p.pix)} no Pix</div>` : '');
+  if (tam){
+    const t = p.tamanhos.find(x => x.t === tam);
+    const href = link(p, t);
+    return `<article class="card"><a class="foto" href="${href}">${img}<span class="pronta">Pronta no <b>${esc(t.t)}</b></span></a>
+      <div class="info"><a class="nome" href="${href}">${esc(p.nome)}</a>${precos}
+      ${t.q === 1 ? '<div class="ultima">Última peça neste tamanho</div>' : ''}
+      <a class="comprar" href="${href}">Comprar no ${esc(t.t)}</a></div></article>`;
+  }
+  const ts = [...p.tamanhos].sort((a,b) => (ORDEM.indexOf(a.t)+1||99) - (ORDEM.indexOf(b.t)+1||99));
+  return `<article class="card"><a class="foto" href="${link(p, ts[0])}">${img}<span class="pronta">Pronta entrega</span></a>
+    <div class="info"><a class="nome" href="${link(p, ts[0])}">${esc(p.nome)}</a>${precos}
+    <div class="chips">${ts.map(t => `<a class="chip" href="${link(p,t)}">${esc(t.t)}</a>`).join('')}</div></div></article>`;
+}
+
+function desenhar(){
+  desenharTams();
+  const lista = filtrados();
+  $('grade').innerHTML = lista.map(card).join('');
+  const n = lista.length;
+  $('contagem').innerHTML = tam
+    ? `<strong>${n} ${n===1?'peça pronta':'peças prontas'}</strong> no tamanho <strong>${esc(tam)}</strong>`
+    : `<strong>${n} ${n===1?'peça':'peças'}</strong> com pelo menos um tamanho pronto. Toque no tamanho para comprar.`;
+  const v = $('vazio');
+  v.hidden = n > 0;
+  v.innerHTML = `Nada pronto com esse filtro agora.<br><br><a href="https://autenticaretro.com.br/produtos/">Ver todas as camisas em pré-venda</a>`;
+}
+
+$('tams').addEventListener('click', e => {
+  const b = e.target.closest('.tam'); if (!b) return;
+  tam = b.dataset.t; localStorage.setItem('ar_tamanho', tam);
+  const u = new URL(location); tam ? u.searchParams.set('tamanho', tam) : u.searchParams.delete('tamanho'); history.replaceState(null,'',u);
+  desenhar(); window.scrollTo({top: document.querySelector('.barra').offsetTop, behavior:'smooth'});
+});
+$('busca').addEventListener('input', desenhar);
+$('tipo').addEventListener('change', desenhar);
+
+const g = new Date(DADOS.gerado);
+$('atualizado').textContent = 'Estoque atualizado em ' + g.toLocaleDateString('pt-BR') + ' às ' + g.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) + '.';
+desenhar();
+}
+$("contagem").textContent = "Carregando o estoque…";
+fetch(FONTE).then(r => { if (!r.ok) throw 0; return r.json(); }).then(iniciar).catch(() => {
+  $("contagem").innerHTML = 'Não consegui carregar o estoque agora. <a href="https://autenticaretro.com.br/produtos/" style="text-decoration:underline">Ver todas as camisas</a>';
+});
+</script>
+</body>
+</html>
