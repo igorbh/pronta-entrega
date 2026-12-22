@@ -125,7 +125,8 @@ const params = new URLSearchParams(location.search);
 let tam = (params.get('tamanho') || localStorage.getItem('ar_tamanho') || '').toUpperCase();
 if (tam && !todosTams.includes(tam)) tam = '';
 
-function link(p, t){ return p.url.replace(/\/?$/,'/') + '?variant=' + t.id; }
+const MARCA = '&utm_source=pronta-entrega&utm_medium=vitrine&utm_campaign=pronta-entrega';
+function link(p, t){ return p.url.replace(/\/?$/,'/') + '?variant=' + t.id + MARCA; }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function filtrados(){
