@@ -68,6 +68,16 @@
   .rodape .bloco strong{display:block;margin-bottom:4px}
   .btn2{display:inline-block;margin-top:10px;border:1.5px solid var(--tinta);border-radius:10px;padding:10px 14px;font-weight:700;color:var(--tinta)}
 </style>
+<!-- Pixel da Meta (o mesmo da loja): só PageView. A compra é registrada no site principal. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq.disablePushState = true;                      // trocar o tamanho não conta como nova visita
+fbq('set', 'autoConfig', false, '147044200643057'); // sem eventos automáticos de clique
+fbq('init', '147044200643057');
+fbq('track', 'PageView');
+</script>
 </head>
 <body>
 <header class="topo">
@@ -107,9 +117,16 @@
   <div id="atualizado"></div>
 </footer>
 
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=147044200643057&amp;ev=PageView&amp;noscript=1"></noscript>
 <script>
 const FONTE = "https://vzdvlffphtmqhspgokmx.supabase.co/functions/v1/vitrine-pronta-entrega";
 const $ = (id) => document.getElementById(id);
+// Origem da visita: repassa o fbclid e os utm_* do endereço para os links da loja.
+const ENTRADA = [...new URLSearchParams(location.search)].filter(([k,v]) => v && (k === 'fbclid' || k.startsWith('utm_')));
+const ORIGEM = new URLSearchParams(ENTRADA).toString();
+const TEM_UTM = ENTRADA.some(([k]) => k.startsWith('utm_'));
+const LOJA = 'https://autenticaretro.com.br/produtos/' + (ORIGEM ? '?' + ORIGEM : '');
+document.querySelector('.btn2').href = LOJA;
 function iniciar(DADOS){
 const ORDEM = ['PP','P','M','G','GG','GGG','GGGG'];
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -125,7 +142,7 @@ const params = new URLSearchParams(location.search);
 let tam = (params.get('tamanho') || localStorage.getItem('ar_tamanho') || '').toUpperCase();
 if (tam && !todosTams.includes(tam)) tam = '';
 
-const MARCA = '&utm_source=pronta-entrega&utm_medium=vitrine&utm_campaign=pronta-entrega';
+const MARCA = (TEM_UTM ? '' : '&utm_source=pronta-entrega&utm_medium=vitrine&utm_campaign=pronta-entrega') + (ORIGEM ? '&' + ORIGEM : '');
 function link(p, t){ return p.url.replace(/\/?$/,'/') + '?variant=' + t.id + MARCA; }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -168,7 +185,7 @@ function desenhar(){
     : `<strong>${n} ${n===1?'modelo':'modelos'}</strong> com algum tamanho pronto. Escolha o seu tamanho acima ou toque no tamanho dentro da camisa.`;
   const v = $('vazio');
   v.hidden = n > 0;
-  v.innerHTML = `Nada pronto com esse filtro agora.<br><br><a href="https://autenticaretro.com.br/produtos/">Ver todas as camisas em pré-venda</a>`;
+  v.innerHTML = `Nada pronto com esse filtro agora.<br><br><a href="${LOJA}">Ver todas as camisas em pré-venda</a>`;
 }
 
 $('tams').addEventListener('click', e => {
@@ -186,7 +203,7 @@ desenhar();
 }
 $("contagem").textContent = "Carregando o estoque…";
 fetch(FONTE).then(r => { if (!r.ok) throw 0; return r.json(); }).then(iniciar).catch(() => {
-  $("contagem").innerHTML = 'Não consegui carregar o estoque agora. <a href="https://autenticaretro.com.br/produtos/" style="text-decoration:underline">Ver todas as camisas</a>';
+  $("contagem").innerHTML = 'Não consegui carregar o estoque agora. <a href="' + LOJA + '" style="text-decoration:underline">Ver todas as camisas</a>';
 });
 </script>
 </body>
